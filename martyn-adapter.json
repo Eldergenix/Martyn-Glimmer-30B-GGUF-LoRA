@@ -1,0 +1,18 @@
+{
+  "id": "eldergenix/Martyn-Glimmer-30B-GGUF-LoRA",
+  "sha256": "c867a671143be0907008260cbd560af87986485a3380f0b63f55d13a5c6ab812",
+  "parent_sha256": "9a8b2cbced387318cefd0914a5e70ebecdb812628033b3600b7203dbc4bfcfa0",
+  "adapter_format": "GGUF",
+  "base": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+  "revision": "8ef2a4b676103e8541a885c86f28203a9b0e49d4",
+  "file": "Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf",
+  "base_sha256": "8550cacbb313e343263de526873a3b2300da712b92e7600be4e3b1301c7381a3",
+  "adapter_scale": 1,
+  "rank": 8,
+  "alpha": 16,
+  "pairs": 417,
+  "layers": 52,
+  "context": 8192,
+  "doi": "10.5281/zenodo.25468219",
+  "code": "https://github.com/Eldergenix/Martyn-Glimmer-30B-GGUF-LoRA"
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "model": "gguf",
+    "case": "media",
+    "phase": "before",
+    "passed": true,
+    "ms": 232485,
+    "requests": 12,
+    "tools": 13,
+    "recall": false
+  },
+  {
+    "model": "gguf",
+    "case": "media",
+    "phase": "after",
+    "passed": true,
+    "ms": 108210,
+    "requests": 5,
+    "tools": 6,
+    "recall": true
+  },
+  {
+    "model": "gguf",
+    "case": "growth",
+    "phase": "after",
+    "passed": true,
+    "ms": 218597,
+    "requests": 6,
+    "tools": 7,
+    "recall": true
+  },
+  {
+    "model": "gguf",
+    "case": "growth",
+    "phase": "before",
+    "passed": true,
+    "ms": 121698,
+    "requests": 4,
+    "tools": 4,
+    "recall": false
+  },
+  {
+    "model": "executorch",
+    "case": "media",
+    "phase": "before",
+    "passed": false,
+    "ms": 600217,
+    "requests": 7,
+    "tools": 8,
+    "recall": null
+  },
+  {
+    "model": "executorch",
+    "case": "media",
+    "phase": "after",
+    "passed": true,
+    "ms": 547611,
+    "requests": 7,
+    "tools": 9,
+    "recall": true
+  },
+  {
+    "model": "executorch",
+    "case": "growth",
+    "phase": "after",
+    "passed": true,
+    "ms": 653986,
+    "requests": 8,
+    "tools": 9,
+    "recall": true
+  },
+  {
+    "model": "executorch",
+    "case": "growth",
+    "phase": "before",
+    "passed": true,
+    "ms": 389413,
+    "requests": 5,
+    "tools": 5,
+    "recall": false
+  }
+]

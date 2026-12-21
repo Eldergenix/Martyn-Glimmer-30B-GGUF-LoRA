@@ -1,0 +1,218 @@
+[
+  {
+    "phase": "base",
+    "id": "fresh-patch-verdict",
+    "passed": false,
+    "elapsed": 122534,
+    "finish": "length",
+    "exit": 1,
+    "completionTokens": 768
+  },
+  {
+    "phase": "base",
+    "id": "fresh-excerpt-time",
+    "passed": false,
+    "elapsed": 116110,
+    "finish": "length",
+    "exit": 1,
+    "completionTokens": 768
+  },
+  {
+    "phase": "base",
+    "id": "fresh-round-resume",
+    "passed": false,
+    "elapsed": 101748,
+    "finish": "length",
+    "exit": 1,
+    "completionTokens": 768
+  },
+  {
+    "phase": "base",
+    "id": "fresh-journal-tail",
+    "passed": false,
+    "elapsed": 87130,
+    "finish": "length",
+    "exit": 1,
+    "completionTokens": 768
+  },
+  {
+    "phase": "base",
+    "id": "fresh-unblock-owners",
+    "passed": false,
+    "elapsed": 85067,
+    "finish": "length",
+    "exit": 1,
+    "completionTokens": 768
+  },
+  {
+    "phase": "base",
+    "id": "fresh-fork-transitions",
+    "passed": false,
+    "elapsed": 82417,
+    "finish": "length",
+    "exit": 1,
+    "completionTokens": 768
+  },
+  {
+    "phase": "base",
+    "id": "fresh-recheck-queue",
+    "passed": false,
+    "elapsed": 83388,
+    "finish": "length",
+    "exit": 1,
+    "completionTokens": 768
+  },
+  {
+    "phase": "base",
+    "id": "fresh-lesson-score",
+    "passed": false,
+    "elapsed": 84714,
+    "finish": "length",
+    "exit": 1,
+    "completionTokens": 768
+  },
+  {
+    "phase": "base",
+    "id": "fresh-history-search",
+    "passed": true,
+    "elapsed": 59030,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 516
+  },
+  {
+    "phase": "base",
+    "id": "fresh-cache-share",
+    "passed": false,
+    "elapsed": 90705,
+    "finish": "length",
+    "exit": 1,
+    "completionTokens": 768
+  },
+  {
+    "phase": "base",
+    "id": "fresh-tool-registry",
+    "passed": true,
+    "elapsed": 53704,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 470
+  },
+  {
+    "phase": "base",
+    "id": "fresh-section-check",
+    "passed": true,
+    "elapsed": 79615,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 704
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-patch-verdict",
+    "passed": false,
+    "elapsed": 82525,
+    "finish": "stop",
+    "exit": 1,
+    "completionTokens": 703
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-excerpt-time",
+    "passed": false,
+    "elapsed": 83691,
+    "finish": "length",
+    "exit": 1,
+    "completionTokens": 768
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-round-resume",
+    "passed": true,
+    "elapsed": 78095,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 723
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-journal-tail",
+    "passed": true,
+    "elapsed": 55581,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 508
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-unblock-owners",
+    "passed": false,
+    "elapsed": 85042,
+    "finish": "length",
+    "exit": 1,
+    "completionTokens": 768
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-fork-transitions",
+    "passed": false,
+    "elapsed": 68978,
+    "finish": "stop",
+    "exit": 1,
+    "completionTokens": 636
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-recheck-queue",
+    "passed": false,
+    "elapsed": 72674,
+    "finish": "stop",
+    "exit": 1,
+    "completionTokens": 652
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-lesson-score",
+    "passed": false,
+    "elapsed": 78703,
+    "finish": "stop",
+    "exit": 1,
+    "completionTokens": 756
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-history-search",
+    "passed": true,
+    "elapsed": 43265,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 429
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-cache-share",
+    "passed": true,
+    "elapsed": 57810,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 528
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-tool-registry",
+    "passed": true,
+    "elapsed": 40544,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 380
+  },
+  {
+    "phase": "adapter",
+    "id": "fresh-section-check",
+    "passed": true,
+    "elapsed": 69341,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 666
+  }
+]

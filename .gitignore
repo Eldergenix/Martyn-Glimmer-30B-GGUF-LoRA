@@ -1,0 +1,7 @@
+*.gguf
+*.pte
+.venv/
+__pycache__/
+*.sock
+outputs/
+.cache/

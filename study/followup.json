@@ -1,0 +1,50 @@
+[
+  {
+    "version": "before",
+    "ms": 34737,
+    "calls": 5,
+    "correct": false
+  },
+  {
+    "version": "after",
+    "ms": 13407,
+    "calls": 1,
+    "correct": true
+  },
+  {
+    "version": "after",
+    "ms": 5652,
+    "calls": 0,
+    "correct": true
+  },
+  {
+    "version": "before",
+    "ms": 5005,
+    "calls": 0,
+    "correct": false
+  },
+  {
+    "version": "before",
+    "ms": 47489,
+    "calls": 8,
+    "correct": false
+  },
+  {
+    "version": "after",
+    "ms": 5602,
+    "calls": 0,
+    "correct": true
+  },
+  {
+    "version": "after",
+    "ms": 5305,
+    "calls": 0,
+    "correct": true
+  },
+  {
+    "version": "before",
+    "ms": 28327,
+    "calls": 5,
+    "correct": false
+  }
+]

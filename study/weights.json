@@ -1,0 +1,22 @@
+{
+  "parent": "9a8b2cbced387318cefd0914a5e70ebecdb812628033b3600b7203dbc4bfcfa0",
+  "gguf": "c867a671143be0907008260cbd560af87986485a3380f0b63f55d13a5c6ab812",
+  "pte_mlx": "728064c2507353b2c9e135ecb2881c06b1f241294cca627bd515d5e07ea9c51e",
+  "pte_scale": 0.5,
+  "gguf_scale": 1,
+  "rank": 8,
+  "alpha": 16,
+  "layers": 52,
+  "learning_rates": [
+    2.5e-05,
+    5e-07
+  ],
+  "initial_rate": 5e-05,
+  "initial_steps": 12,
+  "continuation_steps": 2,
+  "related": [
+    "fresh-patch-verdict",
+    "fresh-round-resume",
+    "fresh-journal-tail"
+  ]
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "model": "gguf",
+    "phase": "before",
+    "id": "confirm-calendar",
+    "passed": true,
+    "elapsed": 23648,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 336
+  },
+  {
+    "model": "gguf",
+    "phase": "before",
+    "id": "confirm-sprite",
+    "passed": true,
+    "elapsed": 14304,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 207
+  },
+  {
+    "model": "gguf",
+    "phase": "before",
+    "id": "confirm-frames",
+    "passed": true,
+    "elapsed": 19338,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 283
+  },
+  {
+    "model": "gguf",
+    "phase": "before",
+    "id": "confirm-sheet",
+    "passed": true,
+    "elapsed": 20791,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 303
+  },
+  {
+    "model": "gguf",
+    "phase": "before",
+    "id": "confirm-query",
+    "passed": true,
+    "elapsed": 26200,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 374
+  },
+  {
+    "model": "gguf",
+    "phase": "before",
+    "id": "confirm-shares",
+    "passed": true,
+    "elapsed": 22053,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 300
+  },
+  {
+    "model": "gguf",
+    "phase": "after",
+    "id": "confirm-calendar",
+    "passed": true,
+    "elapsed": 26199,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 332
+  },
+  {
+    "model": "gguf",
+    "phase": "after",
+    "id": "confirm-sprite",
+    "passed": true,
+    "elapsed": 19010,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 246
+  },
+  {
+    "model": "gguf",
+    "phase": "after",
+    "id": "confirm-frames",
+    "passed": true,
+    "elapsed": 21724,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 283
+  },
+  {
+    "model": "gguf",
+    "phase": "after",
+    "id": "confirm-sheet",
+    "passed": true,
+    "elapsed": 23327,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 303
+  },
+  {
+    "model": "gguf",
+    "phase": "after",
+    "id": "confirm-query",
+    "passed": true,
+    "elapsed": 34111,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 439
+  },
+  {
+    "model": "gguf",
+    "phase": "after",
+    "id": "confirm-shares",
+    "passed": true,
+    "elapsed": 28437,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 363
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "before",
+    "id": "confirm-calendar",
+    "passed": true,
+    "elapsed": 18146,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 260
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "before",
+    "id": "confirm-sprite",
+    "passed": true,
+    "elapsed": 19449,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 287
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "before",
+    "id": "confirm-frames",
+    "passed": true,
+    "elapsed": 20131,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 294
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "before",
+    "id": "confirm-sheet",
+    "passed": true,
+    "elapsed": 22822,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 340
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "before",
+    "id": "confirm-query",
+    "passed": true,
+    "elapsed": 20703,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 302
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "before",
+    "id": "confirm-shares",
+    "passed": true,
+    "elapsed": 18958,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 278
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "after",
+    "id": "confirm-calendar",
+    "passed": true,
+    "elapsed": 18655,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 260
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "after",
+    "id": "confirm-sprite",
+    "passed": true,
+    "elapsed": 19844,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 287
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "after",
+    "id": "confirm-frames",
+    "passed": true,
+    "elapsed": 20122,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 294
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "after",
+    "id": "confirm-sheet",
+    "passed": true,
+    "elapsed": 23194,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 340
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "after",
+    "id": "confirm-query",
+    "passed": true,
+    "elapsed": 21092,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 302
+  },
+  {
+    "model": "pte-mlx",
+    "phase": "after",
+    "id": "confirm-shares",
+    "passed": true,
+    "elapsed": 19306,
+    "finish": "stop",
+    "exit": 0,
+    "completionTokens": 278
+  }
+]

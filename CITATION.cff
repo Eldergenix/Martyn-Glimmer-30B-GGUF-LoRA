@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint."
+title: "Martyn-Glimmer-30B-GGUF-LoRA"
+type: software
+version: "1.0"
+authors:
+  - family-names: Creadore
+    given-names: Stefan Giovanni
+    orcid: "https://orcid.org/0000-0003-2268-053X"
+repository-code: "https://github.com/Eldergenix/Martyn-Glimmer-30B-GGUF-LoRA"
+url: "https://huggingface.co/eldergenix/Martyn-Glimmer-30B-GGUF-LoRA"
+preferred-citation:
+  type: article
+  title: "Local coding agents on Apple silicon: Separating adapter gains from project memory in Martyn"
+  authors:
+    - family-names: Creadore
+      given-names: Stefan Giovanni
+  doi: "10.5281/zenodo.25468219"
+  journal: Zenodo
+  year: 2026

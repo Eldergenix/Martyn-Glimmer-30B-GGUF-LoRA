@@ -1,0 +1,254 @@
+[
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef location(source, offset):\nConvert a zero-based character offset, including the end of a file, to a one-based (line, column) pair. A newline belongs to the previous line. Raise ValueError for offsets outside the file.",
+    "answer": "def location(source, offset):\n    if not 0 <= offset <= len(source):\n        raise ValueError(offset)\n    line = source.count('\\n', 0, offset) + 1\n    return line, offset - source.rfind('\\n', 0, offset)"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef elapsed(events):\nCompute total active duration per process from time-ordered (name, event, timestamp) records. 'begin' starts a span if idle, 'end' closes it. Ignore unpaired records and other events. Include processes with at least one closed span.",
+    "answer": "def elapsed(events):\n    starts, totals = {}, {}\n    for name, event, time in events:\n        if event == 'begin':\n            starts.setdefault(name, time)\n        elif event == 'end' and name in starts:\n            totals[name] = totals.get(name, 0) + time - starts.pop(name)\n    return totals"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef strip_sgr(text):\nRemove terminal color sequences consisting of ESC then a literal left bracket, zero or more digits, colons or semicolons and an m. Preserve other escape sequences.",
+    "answer": "def strip_sgr(text):\n    import re\n    return re.sub(r'\\x1b\\[[0-9:;]*m', '', text)"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef overlay(base, patch):\nApply a nested settings patch to a dictionary. None removes a key, a dictionary recursively updates an existing dictionary or starts a new one, and other values replace the previous value. Return an independent deep copy.",
+    "answer": "def overlay(base, patch):\n    from copy import deepcopy\n    result = deepcopy(base)\n    for key, value in patch.items():\n        if value is None:\n            result.pop(key, None)\n        elif isinstance(value, dict):\n            current = result.get(key)\n            result[key] = overlay(current if isinstance(current, dict) else {}, value)\n        else:\n            result[key] = deepcopy(value)\n    return result"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef backoff(attempt, minimum, limit):\nReturn an exponential retry delay starting at minimum for attempt 0. Double on each retry and saturate at limit. Arguments are integers. Reject nonpositive minimum, negative attempt or limit below minimum with ValueError. Handle very large attempts efficiently.",
+    "answer": "def backoff(attempt, minimum, limit):\n    if attempt < 0 or minimum <= 0 or limit < minimum:\n        raise ValueError('invalid retry parameters')\n    return min(limit, minimum << min(attempt, limit.bit_length()))"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef extensions(paths):\nCount lowercase file extensions in a list of POSIX paths. Use the last dot of the basename, exclude the dot, and skip trailing dots, empty names and files where the only dot is at index zero.",
+    "answer": "def extensions(paths):\n    counts = {}\n    for path in paths:\n        name = path.rsplit('/', 1)[-1]\n        stem, _, suffix = name.rpartition('.')\n        if stem and suffix:\n            key = suffix.lower()\n            counts[key] = counts.get(key, 0) + 1\n    return counts"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef lru(keys, capacity):\nSimulate an LRU cache over a sequence of string keys. Return the contents in least to most recent order. Nonpositive capacity gives an empty cache. Use O(capacity) extra space.",
+    "answer": "def lru(keys, capacity):\n    if capacity <= 0:\n        return []\n    from collections import OrderedDict\n    cache = OrderedDict()\n    for key in keys:\n        cache[key] = None\n        cache.move_to_end(key)\n        if len(cache) > capacity:\n            cache.popitem(last=False)\n    return list(cache)"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef replay(data):\nRead a Martyn AgentJournal JSONL byte string. Keep only newline-terminated records and skip empty lines. Return parsed events in append order. Require parent to be null for the first event and the preceding event's id thereafter. Raise ValueError for a broken chain.",
+    "answer": "def replay(data):\n    import json\n    events = []\n    parent = None\n    for line in data.split(b'\\n')[:-1]:\n        if not line:\n            continue\n        event = json.loads(line)\n        if event['parent'] != parent:\n            raise ValueError('broken journal chain')\n        events.append(event)\n        parent = event['id']\n    return events"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef tool_window(run):\nReport the coverage of a Martyn AgentRecord's recent tool activity. Return (number of earlier calls no longer visible, number of visible excerpts). Count each truncated call once. Clamp the missing count at zero for inconsistent snapshots.",
+    "answer": "def tool_window(run):\n    calls = run['recentTools']\n    missing = max(0, run['toolCalls'] - len(calls))\n    return missing, sum(call['truncated'] for call in calls)"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef coalesce(spans):\nCombine touching or overlapping half-open (start, end) editor ranges. Ignore ranges with end <= start. Return the combined ranges as sorted tuples without modifying the input.",
+    "answer": "def coalesce(spans):\n    out = []\n    for start, end in sorted(spans):\n        if end <= start:\n            continue\n        if out and start <= out[-1][1]:\n            left, right = out[-1]\n            out[-1] = (left, max(right, end))\n        else:\n            out.append((start, end))\n    return out"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef model_path(events):\nGiven decoded Martyn AgentJournal events for a run, return its route history as a list of model names. Start with the original run model, then follow run status changes including resumes. Collapse adjacent repeats. Ignore models used only in individual steps.",
+    "answer": "def model_path(events):\n    models = []\n    for event in events:\n        if event['type'] == 'start':\n            model = event['record']['model']\n        elif event['type'] == 'status':\n            model = event['model']\n        else:\n            continue\n        if not models or models[-1] != model:\n            models.append(model)\n    return models"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef mean_tool_ms(run):\nFrom the recent tool entries of a Martyn AgentRecord, return a dictionary mapping each node to its mean recorded tool duration in milliseconds. Ignore unfinished calls. Include zero durations and calls with truncated output.",
+    "answer": "def mean_tool_ms(run):\n    totals, counts = {}, {}\n    for call in run['recentTools']:\n        if 'elapsed' in call:\n            node = call['node']\n            totals[node] = totals.get(node, 0) + call['elapsed']\n            counts[node] = counts.get(node, 0) + 1\n    return {node: total / counts[node] for node, total in totals.items()}"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef status_card(events):\nBuild the status portion of a run card from decoded Martyn AgentJournal events. Return the latest run status, model, detail and final answer as a tuple. Use the start record until the first status update. Missing or empty optional fields become None, never carry them over. Return None for no run.",
+    "answer": "def status_card(events):\n    for event in reversed(events):\n        if event['type'] in ('start', 'status'):\n            row = event['record'] if event['type'] == 'start' else event\n            return row['status'], row['model'], row.get('detail') or None, row.get('answer') or None\n    return None"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef unfinished_calls(run):\nBuild a status list for the Martyn AgentRecord tool activity pane. Return (call ID, label) tuples in display order for recent calls with no elapsed time recorded. Label them 'in progress' while the run is running, otherwise 'no recorded result'.",
+    "answer": "def unfinished_calls(run):\n    label = 'in progress' if run['status'] == 'running' else 'no recorded result'\n    return [(call['id'], label) for call in run['recentTools'] if 'elapsed' not in call]"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef step_outputs(events):\nCollect finished work from a Martyn AgentJournal event list. Use each step's last snapshot but keep first appearance order. Return (step ID, output) pairs for done steps with nonempty output. Exclude the reflection step and explicitly failed verifications.",
+    "answer": "def step_outputs(events):\n    steps = {}\n    for event in events:\n        if event['type'] == 'step':\n            step = event['step']\n            steps[step['id']] = step\n    return [(key, row['output']) for key, row in steps.items()\n            if key != 'reflection' and row['state'] == 'done'\n            and row.get('output') and row.get('verified') is not False]"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef check_evidence(run):\nBuild the bounded verifier evidence for a Martyn AgentRecord reflection. Keep the last four checks in chronological order. Return a list of dicts containing just exitCode and pinned, and never include command text or output.",
+    "answer": "def check_evidence(run):\n    return [{'exitCode': check['exitCode'], 'pinned': check['pinned']}\n            for check in run['checks'][-4:]]"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef pending_tools(events, node):\nFor one node of a Martyn AgentJournal, list the names of tool calls that still have unknown outcomes. Use the decoded event list in invocation order. Match results by call identity even when they arrive out of order. Preserve repeated names.",
+    "answer": "def pending_tools(events, node):\n    pending = {}\n    for event in events:\n        if event.get('node') != node:\n            continue\n        if event['type'] == 'tool':\n            pending[event['call_id']] = event['name']\n        elif event['type'] == 'result':\n            pending.pop(event['call_id'], None)\n    return list(pending.values())"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef training_label(run):\nClassify a Martyn AgentRecord for local training. Return None for unfinished or unsuccessful runs (status other than completed), missing answers, or no pinned check. Otherwise return a boolean. Only a zero exit from the last pinned check with no rejected feedback is a positive training label. Ignore ordinary checks.",
+    "answer": "def training_label(run):\n    if run['status'] != 'completed' or not run.get('answer'):\n        return None\n    for check in reversed(run['checks']):\n        if check['pinned']:\n            return check['exitCode'] == 0 and run.get('feedback') != 'rejected'\n    return None"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef tool_preview(tool, result):\nBuild one Martyn AgentJournal recent-tools card from a tool event and its matching result or None. Return a new dict with node, name, id from call_id, args limited to 500 characters and truncated. For a result include elapsed and output limited to 1000 characters. Flag truncation if either input event flagged it or either string was clipped. Assume ASCII.",
+    "answer": "def tool_preview(tool, result):\n    args = tool['args']\n    card = dict(node=tool['node'], name=tool['name'], id=tool['call_id'],\n                args=args[:500], truncated=tool['truncated'] or len(args) > 500)\n    if result is not None:\n        output = result['output']\n        card.update(elapsed=result['elapsed'], output=output[:1000])\n        card['truncated'] |= result['truncated'] or len(output) > 1000\n    return card"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef solution_output(run):\nFind the training target in a Martyn AgentRecord. Return the output of the last done step whose ID is not 'reflection'. If that step has no nonempty output, return None. Do not fall back to previous outputs or use the displayed answer.",
+    "answer": "def solution_output(run):\n    for step in reversed(run['steps']):\n        if step['state'] == 'done' and step['id'] != 'reflection':\n            return step.get('output') or None\n    return None"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef current_verifier(events):\nRecover the active pinned verifier from decoded Martyn AgentJournal events. A tool result carrying a changed patch invalidates previous checks, even for an empty patch. Return the newest still-valid pinned (command, exit code) pair, or None. Ignore ordinary checks.",
+    "answer": "def current_verifier(events):\n    for event in reversed(events):\n        if event['type'] == 'result' and 'patch' in event:\n            break\n        if event['type'] == 'check' and event['pinned']:\n            check = event['check']\n            return check['command'], check['exitCode']\n    return None"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef repair_roles(run):\nReturn a list of distinct (role, model) pairs needing review from a Martyn AgentRecord. Include failed steps and done steps that explicitly failed verification. Skip running steps, unspecified verification on successful steps, and the 'reflection' step. Preserve first qualifying occurrence.",
+    "answer": "def repair_roles(run):\n    pairs = []\n    for step in run['steps']:\n        if step['id'] == 'reflection':\n            continue\n        if step['state'] == 'failed' or (step['state'] == 'done' and step.get('verified') is False):\n            pairs.append((step['role'], step['model']))\n    return list(dict.fromkeys(pairs))"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef feedback_counts(journals):\nSummarize reviewer decisions over a list of decoded Martyn AgentJournal event lists, one per run. Count each run once using only the latest user feedback. Return (accepted count, rejected count, unrated count). Applying a patch or passing a verifier is not a review.",
+    "answer": "def feedback_counts(journals):\n    accepted = rejected = unrated = 0\n    for events in journals:\n        vote = next((e['accepted'] for e in reversed(events) if e['type'] == 'feedback'), None)\n        if vote is None:\n            unrated += 1\n        elif vote:\n            accepted += 1\n        else:\n            rejected += 1\n    return accepted, rejected, unrated"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef ready_tasks(run):\nCompute the ready queue for a Martyn AgentRecord. Return the IDs of pending tasks whose direct dependencies are all completed. A dependency missing from the export is unresolved. Keep task list order.",
+    "answer": "def ready_tasks(run):\n    done = {task['id'] for task in run['tasks'] if task['status'] == 'completed'}\n    return [task['id'] for task in run['tasks']\n            if task['status'] == 'pending' and done.issuperset(task['blockedBy'])]"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef saved_rounds(events, node):\nReplay a Martyn AgentJournal event list for one node. Return its saved tool round objects in order, discarding older rounds only when that node records a compaction with a reset. Ignore unrelated events.",
+    "answer": "def saved_rounds(events, node):\n    rounds = []\n    for event in events:\n        if event.get('node') != node:\n            continue\n        if event['type'] == 'round':\n            rounds.append(event['round'])\n        elif event['type'] == 'compact' and (event.get('data') or {}).get('reset'):\n            rounds.clear()\n    return rounds"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef handoff(run, reset):\nCreate the session compaction handoff from a Martyn AgentRecord and a boolean reset flag. Return a dict with memory (default empty string), reset, and tasks. Include all unfinished tasks as lists of ID, subject and a copy of the blocker list, preserving order. Leave the record unchanged.",
+    "answer": "def handoff(run, reset):\n    tasks = [[t['id'], t['subject'], t['blockedBy'].copy()]\n             for t in run['tasks'] if t['status'] != 'completed']\n    return {'memory': run.get('memory', ''), 'reset': reset, 'tasks': tasks}"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef meter(events):\nCompute the Martyn AgentJournal usage totals as (input tokens, reported USD, estimated USD). Read usage events' data, summing tokens.input when present for every kind. Cached input is already included. Count usd only in the matching reported or estimated bucket. Ignore subscription equivalents.",
+    "answer": "def meter(events):\n    tokens = reported = estimated = 0\n    for event in events:\n        if event['type'] != 'usage':\n            continue\n        data = event['data']\n        tokens += data.get('tokens', {}).get('input', 0)\n        if data['kind'] == 'reported':\n            reported += data['usd']\n        elif data['kind'] == 'estimated':\n            estimated += data['usd']\n    return tokens, reported, estimated"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef may_apply(run, root, reviewed):\nCheck the run-side prerequisites for applying a reviewed Martyn AgentRecord patch. Return True only if the run completed, there is an approved project root, and the exact nonempty diff under review matches the current unapplied patch. A missing applied flag means false. Do not normalize whitespace.",
+    "answer": "def may_apply(run, root, reviewed):\n    return bool(root and run['status'] == 'completed' and reviewed\n                and run.get('diff') == reviewed and not run.get('applied'))"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef checkpoint_link(events):\nFind the checkpoint link for the most recent training report displayed by a Martyn AgentJournal run. Return its checkpoint directory only for a promoted report. A newer rejection, preparation or rollback must hide the previous link. Return None if unavailable.",
+    "answer": "def checkpoint_link(events):\n    for event in reversed(events):\n        if event['type'] == 'training':\n            report = event['report']\n            return report.get('checkpoint') if report['status'] == 'promoted' else None\n    return None"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef fork_index(runs):\nIndex a sequence of Martyn AgentRecord exports for the fork browser. Map each parent (thread ID, run ID) tuple to its direct child run IDs, oldest first by timestamp with ties in input order. Omit roots and do not reorder the input.",
+    "answer": "def fork_index(runs):\n    children = {}\n    for run in sorted(runs, key=lambda r: r['at']):\n        parent = run.get('parent')\n        if parent:\n            key = (parent['thread'], parent['run'])\n            children.setdefault(key, []).append(run['id'])\n    return children"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef ready_tasks(events, owner):\nUse the latest task board snapshot in a decoded Martyn AgentJournal. Return IDs of pending tasks assigned to the given owner where every blocker is completed, in board order. Unknown blockers are unresolved. With no snapshot return an empty list.",
+    "answer": "def ready_tasks(events, owner):\n    tasks = next((e['tasks'] for e in reversed(events) if e['type'] == 'tasks'), [])\n    done = {t['id'] for t in tasks if t['status'] == 'completed'}\n    return [t['id'] for t in tasks if t['owner'] == owner\n            and t['status'] == 'pending' and done.issuperset(t['blockedBy'])]"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef hint_ids(lessons, topic, model):\nRank Martyn Lesson exports for the prompt. Keep only session or shared lessons and drop off-topic verifier observations. Award four points for a topic match, two for the selected model and one for non-verifier sources. Return up to eight lesson IDs ordered by descending score then newest first. Break ties by input order.",
+    "answer": "def hint_ids(lessons, topic, model):\n    ranked = []\n    for item in lessons:\n        if item['state'] not in ('session', 'shared'):\n            continue\n        verifier = item['source'] == 'verifier'\n        if verifier and item['topic'] != topic:\n            continue\n        score = 4 * (item['topic'] == topic) + 2 * (item['model'] == model) + (not verifier)\n        ranked.append((score, item['at'], item['id']))\n    ranked.sort(key=lambda row: row[:2], reverse=True)\n    return [row[2] for row in ranked[:8]]"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef difficult_nodes(events):\nAnalyze routing from decoded Martyn AgentJournal context entries. Return a dict mapping model names to the node IDs sent to that model with hard difficulty. Use each node only once per model, in first hard occurrence order. Omit models with no hard entries.",
+    "answer": "def difficult_nodes(events):\n    result = {}\n    for event in events:\n        if event['type'] != 'context':\n            continue\n        data = event['data']\n        if data['difficulty'] == 'hard':\n            nodes = result.setdefault(data['model'], [])\n            if event['node'] not in nodes:\n                nodes.append(event['node'])\n    return result"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef protected_pins(lessons):\nGiven Martyn Lesson exports, return a set of pin IDs that cannot be removed because a currently shared lesson references them in its evaluation. Ignore earlier revisions and handle missing evaluations.",
+    "answer": "def protected_pins(lessons):\n    pins = set()\n    for lesson in lessons:\n        if lesson['state'] == 'shared' and lesson.get('evaluation'):\n            pins.update(lesson['evaluation']['pins'])\n    return pins"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef hook_failures(events):\nAudit Martyn AgentJournal hook events. Return (node, lifecycle event, reason) tuples in journal order for unsuccessful hooks. In data, exitCode 2 means 'denied', other nonzero codes mean 'failed', and truncated output with code 0 means 'truncated'. Use data.event as the lifecycle event.",
+    "answer": "def hook_failures(events):\n    failures = []\n    for e in events:\n        if e['type'] != 'hook':\n            continue\n        data = e['data']\n        code = data['exitCode']\n        if code or data['truncated']:\n            reason = 'denied' if code == 2 else 'failed' if code else 'truncated'\n            failures.append((e['node'], data['event'], reason))\n    return failures"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef verifier_window(lesson, next_code):\nCompute the verifier statistics that would result from appending next_code to a Martyn Lesson. Use the last nine chronological history entries with a recorded exit code plus the new code. Return (failed count, total count, just recovered). Nonzero codes fail. A recovery requires a failed preceding attempt followed by a pass.",
+    "answer": "def verifier_window(lesson, next_code):\n    codes = [v['exitCode'] for v in lesson['history'] if 'exitCode' in v][-9:]\n    recovered = bool(codes and codes[-1] != 0 and next_code == 0)\n    codes.append(next_code)\n    return sum(code != 0 for code in codes), len(codes), recovered"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef patch_preview(events):\nBuild a read-only patch preview from one decoded Martyn AgentJournal. Return (base commit, latest full patch) if both exist and the run has no applied marker. A later tool result with an empty patch clears the preview. Ordinary results leave it unchanged. Return None otherwise.",
+    "answer": "def patch_preview(events):\n    base = patch = None\n    for event in events:\n        if event['type'] == 'base':\n            base = event['commit']\n        elif event['type'] == 'result' and 'patch' in event:\n            patch = event['patch']\n        elif event['type'] == 'applied':\n            return None\n    return (base, patch) if base and patch else None"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef evaluation_state(lesson, evaluation):\nResolve a Martyn Lesson evaluation after all pins ran. The input state is pending, session or shared. A perfect candidate becomes shared. A failed recheck of a shared lesson rolls it back. A session lesson also rolls back if its pass count decreased. Otherwise keep the input state. Return the resulting Martyn state string.",
+    "answer": "def evaluation_state(lesson, evaluation):\n    state = lesson['state']\n    if evaluation['after'] == evaluation['total']:\n        return 'shared'\n    if state == 'shared' or (state == 'session' and evaluation['after'] < evaluation['before']):\n        return 'rolled-back'\n    return state"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef notebook_at(events, cutoff):\nRestore the working notebook of a Martyn AgentJournal at a given millisecond cutoff. Return the last memory text appended at or before the cutoff, or None if absent. Ties use append order. Ignore compaction summaries and do not assume the wall clock always advances.",
+    "answer": "def notebook_at(events, cutoff):\n    for event in reversed(events):\n        if event['type'] == 'memory' and event['at'] <= cutoff:\n            return event['text']\n    return None"
+  },
+  {
+    "stage": "initial",
+    "kind": "solution",
+    "prompt": "Implement this Python 3.13 function. Return only valid Python source with the given signature. Use the standard library only. No examples, explanations or test code.\ndef state_changes(lesson):\nTurn a Martyn Lesson into a state transition timeline. The chronological history already includes the current revision. Return (timestamp, old state, new state) tuples whenever the state changes, skipping the initial revision and edits that keep the same state.",
+    "answer": "def state_changes(lesson):\n    history = lesson['history']\n    return [(new['at'], old['state'], new['state'])\n            for old, new in zip(history, history[1:]) if old['state'] != new['state']]"
+  },
+  {
+    "stage": "continuation",
+    "kind": "solution",
+    "prompt": "Create ranges.py with a Python function merge_ranges(ranges). Merge overlapping or touching (start, end) intervals. Return a sorted list of tuples. Do not mutate input. Empty input returns []. Use sandbox_shell to write the file. In the final answer give only the Python implementation.",
+    "answer": "def merge_ranges(ranges):\n    merged = []\n    for start, end in sorted(ranges):\n        if merged and start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n    return merged"
+  },
+  {
+    "stage": "continuation",
+    "kind": "route",
+    "prompt": "Choose direct or use_tools. Return JSON with strategy and tools for this task.\nCreate ranges.py with a Python function merge_ranges(ranges). Merge overlapping or touching (start, end) intervals. Return a sorted list of tuples. Do not mutate input. Empty input returns []. Use sandbox_shell to write the file. In the final answer give only the Python implementation.",
+    "answer": "{\"strategy\":\"use_tools\",\"tools\":[\"sandbox_shell\"]}"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "scoring",
+    "model": "gguf",
+    "pass": true,
+    "ms": 902159,
+    "requests": 21
+  },
+  {
+    "id": "ordering",
+    "model": "gguf",
+    "pass": false,
+    "ms": 757338,
+    "requests": 23
+  },
+  {
+    "id": "parsing",
+    "model": "gguf",
+    "pass": false,
+    "ms": 709581,
+    "requests": 17
+  },
+  {
+    "id": "scheduler",
+    "model": "gguf",
+    "pass": false,
+    "ms": 1400005,
+    "requests": 39
+  },
+  {
+    "id": "ranges",
+    "model": "gguf",
+    "pass": false,
+    "ms": 373484,
+    "requests": 11
+  },
+  {
+    "id": "formatting",
+    "model": "gguf",
+    "pass": false,
+    "ms": 1000287,
+    "requests": 30
+  },
+  {
+    "id": "scoring",
+    "model": "pte",
+    "pass": true,
+    "ms": 1206711,
+    "requests": 18
+  },
+  {
+    "id": "ordering",
+    "model": "pte",
+    "pass": true,
+    "ms": 996663,
+    "requests": 13
+  },
+  {
+    "id": "parsing",
+    "model": "pte",
+    "pass": true,
+    "ms": 807914,
+    "requests": 14
+  },
+  {
+    "id": "scheduler",
+    "model": "pte",
+    "pass": true,
+    "ms": 732459,
+    "requests": 14
+  },
+  {
+    "id": "ranges",
+    "model": "pte",
+    "pass": true,
+    "ms": 872166,
+    "requests": 13
+  },
+  {
+    "id": "formatting",
+    "model": "pte",
+    "pass": false,
+    "ms": 429003,
+    "requests": 2
+  }
+]

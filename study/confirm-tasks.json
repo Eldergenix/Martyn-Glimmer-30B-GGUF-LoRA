@@ -1,0 +1,38 @@
+[
+  {
+    "id": "confirm-calendar",
+    "prompt": "Shift a valid YYYY-MM-DD date string by a signed integer number of calendar months. Keep the day of month, clamping it only if it exceeds the last day of the destination month. Perform one shift even for large offsets. Return a YYYY-MM-DD string. Both years are between 1900 and 2200.",
+    "signature": "def shift_month(day, offset):",
+    "tests": "assert shift_month('2024-01-31', 1) == '2024-02-29'\nassert shift_month('2024-01-31', 2) == '2024-03-31'\nassert shift_month('2024-02-29', 12) == '2025-02-28'\nassert shift_month('2021-01-08', -14) == '2019-11-08'\nassert shift_month('2099-12-31', 2) == '2100-02-28'\nassert shift_month('2000-02-29', 0) == '2000-02-29'\nassert shift_month('2021-02-28', 1) == '2021-03-28'"
+  },
+  {
+    "id": "confirm-sprite",
+    "prompt": "A sprite is a rectangular list of equal-length strings. A dot is transparent and any other character is visible. Return the smallest rectangular crop containing all visible pixels, as a list of strings in original order. Keep transparent rows and columns inside the crop. Return [] if there are no visible pixels. Leave the input untouched.",
+    "signature": "def trim_sprite(rows):",
+    "tests": "assert trim_sprite([]) == []\nassert trim_sprite(['', '']) == []\nassert trim_sprite(['...', '...']) == []\nsrc = ['......', '...A..', '......', '.B....', '......']\nassert trim_sprite(src) == ['..A', '...', 'B..']\nassert src == ['......', '...A..', '......', '.B....', '......']\nassert trim_sprite(['. .']) == [' ']\nassert trim_sprite(['..#', 'X..']) == ['..#', 'X..']\nassert trim_sprite(['.', 'Z', '.']) == ['Z']"
+  },
+  {
+    "id": "confirm-frames",
+    "prompt": "A bytes buffer contains consecutive frames. Each starts with a two-byte unsigned big-endian payload length followed by exactly that many payload bytes. Return a tuple (list of complete payloads as bytes, remaining bytes). Allow empty payloads. Stop at the first incomplete header or payload, leaving that entire frame including any header bytes in the remainder.",
+    "signature": "def read_frames(data):",
+    "tests": "assert read_frames(b'') == ([], b'')\nassert read_frames(b'\\x02') == ([], b'\\x02')\nassert read_frames(b'\\x00\\x00\\x00\\x01X\\x00') == ([b'', b'X'], b'\\x00')\nassert read_frames(b'\\x00\\x02ab\\x00\\x04xy') == ([b'ab'], b'\\x00\\x04xy')\nassert read_frames(b'\\x00\\x01') == ([], b'\\x00\\x01')\npayload = bytes(range(256))\nassert read_frames(b'\\x01\\x00' + payload + b'\\x00\\x00') == ([payload, b''], b'')\nassert read_frames(b'\\x01\\x00' + payload[:-1]) == ([], b'\\x01\\x00' + payload[:-1])"
+  },
+  {
+    "id": "confirm-sheet",
+    "prompt": "Return the spreadsheet A1 notation for a rectangle starting at one-based row and column numbers, with the given height and width in cells. All arguments are positive integers. Columns run A through Z, then AA through AZ, then BA, and so on without a maximum. Use the inclusive top-left and bottom-right cell names separated by a colon, except a single cell should have just its own name.",
+    "signature": "def sheet_range(row, col, height, width):",
+    "tests": "assert sheet_range(1, 1, 1, 1) == 'A1'\nassert sheet_range(8, 26, 3, 2) == 'Z8:AA10'\nassert sheet_range(15, 52, 1, 3) == 'AZ15:BB15'\nassert sheet_range(2, 702, 4, 2) == 'ZZ2:AAA5'\nassert sheet_range(9, 703, 2, 1) == 'AAA9:AAA10'\nassert sheet_range(77, 18279, 1, 1) == 'AAAA77'"
+  },
+  {
+    "id": "confirm-query",
+    "prompt": "Given an absolute HTTPS URL and a decoded string key, remove every query parameter whose decoded name equals key, case sensitively. If value is a string, append one pair (key, value) at the end. If value is None, append nothing. Preserve the order, duplicate names and blank values of other pairs. Use standard form query decoding and re-encode all pairs with urllib.parse.urlencode. Keep the URL path and fragment unchanged. Omit the question mark for no pairs.",
+    "signature": "def set_query(url, key, value):",
+    "tests": "assert set_query('https://example.org/a%20b#go', 'x y', 'A+B') == 'https://example.org/a%20b?x+y=A%2BB#go'\nassert set_query('https://example.org/?x=3&a=&x=4&a=z&X=2#x', 'x', '') == 'https://example.org/?a=&a=z&X=2&x=#x'\nassert set_query('https://example.org/p?k%20x=1&k+x=2#old', 'k x', None) == 'https://example.org/p#old'\nassert set_query('https://example.org/?a=1&b=two%20words&a=3', 'b', 'a/b') == 'https://example.org/?a=1&a=3&b=a%2Fb'\nassert set_query('https://example.org/?a=two%20words&empty=', 'absent', None) == 'https://example.org/?a=two+words&empty='\nassert set_query('https://example.org/', 'q', None) == 'https://example.org/'"
+  },
+  {
+    "id": "confirm-shares",
+    "prompt": "Divide a nonnegative integer number of units among a nonempty list of nonnegative integer weights whose sum is positive. Return a list of integers in input order. First assign each index the floor of its exact proportional share. Then distribute the remaining units, one per index, by decreasing fractional remainder, preferring earlier indices on ties. Preserve the input. Inputs may exceed floating-point precision.",
+    "signature": "def allocate_units(units, weights):",
+    "tests": "assert allocate_units(0, [1, 2, 3]) == [0, 0, 0]\nassert allocate_units(5, [1, 1, 1]) == [2, 2, 1]\nassert allocate_units(3, [0, 5, 0, 1]) == [0, 3, 0, 0]\nweights = [3, 2, 4, 1]\nassert allocate_units(7, weights) == [2, 1, 3, 1]\nassert weights == [3, 2, 4, 1]\nn = 10 ** 25\nassert allocate_units(1, [n, n + 1]) == [0, 1]\nassert allocate_units(2 * n + 1, [1, 1]) == [n + 1, n]\nassert allocate_units(37, [9]) == [37]"
+  }
+]

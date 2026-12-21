@@ -1,0 +1,38 @@
+[
+  {
+    "id": "dev-slow",
+    "prompt": "Given parsed Martyn AgentJournal events in log order, return the tool call IDs of result events taking at least minimum milliseconds. Sort by decreasing duration, preserving log order on ties. Ignore all other event types.",
+    "signature": "def slow_calls(events, minimum):",
+    "tests": "r=lambda i,n:dict(type='result',call_id=i,id='evt'+i,elapsed=n,node='root',output='',truncated=False)\nassert slow_calls([],0)==[]\nassert slow_calls([{'type':'tool','call_id':'t'}],0)==[]\nassert slow_calls([r('a',3),r('b',7),r('c',3)],3)==['b','a','c']\nassert slow_calls([r('d',0),r('f',4)],1)==['f']"
+  },
+  {
+    "id": "dev-commands",
+    "prompt": "For parsed Martyn AgentJournal events, return a sorted list of distinct verification commands that have both a zero and a nonzero exit across pinned check events in this log. Ignore unpinned checks and unrelated events.",
+    "signature": "def flaky_commands(events):",
+    "tests": "c=lambda cmd,n,p=True:dict(type='check',pinned=p,check=dict(command=cmd,exitCode=n,output='',pinned=p,truncated=False))\nassert flaky_commands([])==[]\nassert flaky_commands([c('x',1),c('x',0,False)])==[]\nassert flaky_commands([{'type':'applied'},c('y',0),c('y',2),c('y',2)])==['y']\nassert flaky_commands([c('z',0),c('a',1),c('a',0),c('z',-1),c('p',0)])==['a','z']"
+  },
+  {
+    "id": "dev-reassign",
+    "prompt": "Compare two Martyn AgentRecord dictionary snapshots. For tasks present in both by ID whose owner changed, return a list of (task ID, old owner, new owner) in current task order. Preserve empty owner strings.",
+    "signature": "def owner_delta(previous, current):",
+    "tests": "r=lambda *items:dict(tasks=[dict(id=k,owner=v,subject='s',status='pending',blockedBy=[]) for k,v in items])\na=r(('t','dev'),('u',''))\nassert owner_delta(a,a)==[]\nassert owner_delta(a,r())==[]\nassert owner_delta(a,r(('x','a'),('u','b'),('t','')))==[('u','','b'),('t','dev','')]\nassert owner_delta(r(),a)==[]"
+  },
+  {
+    "id": "dev-tool-lag",
+    "prompt": "Given a Martyn AgentRecord dictionary, find the slowest truncated tool call among the recent tools for which a duration was recorded. Return its (name, call ID), using the first on ties. Return None if there is no match.",
+    "signature": "def worst_truncation(record):",
+    "tests": "c=lambda i,n,t=True:{'id':i,'name':'tool'+i,'truncated':t,**({'elapsed':n} if n is not None else {})}\nassert worst_truncation({'recentTools':[]}) is None\nassert worst_truncation({'recentTools':[c('x',None),c('y',2,False)]}) is None\nassert worst_truncation({'recentTools':[c('a',0)]})==('toola','a')\nassert worst_truncation({'recentTools':[c('a',2),c('b',7),c('c',7)]})==('toolb','b')"
+  },
+  {
+    "id": "dev-utf16",
+    "prompt": "Return the longest prefix of text with at most limit JavaScript UTF-16 code units, never splitting an astral character. Text contains valid Unicode scalars and limit is a nonnegative integer. Do not append an ellipsis.",
+    "signature": "def trim_utf16(text, limit):",
+    "tests": "assert trim_utf16('abcd',0)==''\nassert trim_utf16('a🌎b',2)=='a'\nassert trim_utf16('a🌎b',3)=='a🌎'\nassert trim_utf16('é🌎b',30)=='é🌎b'"
+  },
+  {
+    "id": "dev-budget",
+    "prompt": "Combine an ordered list of task queues (lists of string IDs) without mutating them. In each round, take the next item from each nonempty queue in order. Repeated IDs consume a turn but never enter the output twice. Stop after budget unique IDs or exhaustion, returning the list. Budget is nonnegative.",
+    "signature": "def fair_take(queues, budget):",
+    "tests": "assert fair_take([],10)==[]\nassert fair_take([['x']],0)==[]\nq=[['a','b','c'],['a','z'],[],['e']]\nassert fair_take(q,4)==['a','e','b','z']\nassert fair_take(q,10)==['a','e','b','z','c']\nassert q[0]==['a','b','c']"
+  }
+]

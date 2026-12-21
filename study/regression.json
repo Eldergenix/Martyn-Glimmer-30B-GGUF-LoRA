@@ -1,0 +1,902 @@
+[
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "original",
+    "id": "route",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "original",
+    "id": "topics",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "original",
+    "id": "blockers",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "original",
+    "id": "call-key",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "original",
+    "id": "polling",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "original",
+    "id": "lesson-diff",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "original",
+    "id": "stream",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "original",
+    "id": "transcript",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "original",
+    "id": "hunk",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "original",
+    "id": "citations",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-slow",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-commands",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-reassign",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-tool-lag",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-utf16",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-budget",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-patch-verdict",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-excerpt-time",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-round-resume",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-journal-tail",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-unblock-owners",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-fork-transitions",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-recheck-queue",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-lesson-score",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-history-search",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-cache-share",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-tool-registry",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-section-check",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "route",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "topics",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "blockers",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "call-key",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "polling",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "lesson-diff",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "stream",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "transcript",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "hunk",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "citations",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-patch-verdict",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-excerpt-time",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-round-resume",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-journal-tail",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-unblock-owners",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-fork-transitions",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-recheck-queue",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-lesson-score",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-history-search",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-cache-share",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-tool-registry",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "parent",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-section-check",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "original",
+    "id": "route",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "original",
+    "id": "topics",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "original",
+    "id": "blockers",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "original",
+    "id": "call-key",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "original",
+    "id": "polling",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "original",
+    "id": "lesson-diff",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "original",
+    "id": "stream",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "original",
+    "id": "transcript",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "original",
+    "id": "hunk",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "original",
+    "id": "citations",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-slow",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-commands",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-reassign",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-tool-lag",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-utf16",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "development",
+    "id": "dev-budget",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-patch-verdict",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-excerpt-time",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-round-resume",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-journal-tail",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-unblock-owners",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-fork-transitions",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-recheck-queue",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-lesson-score",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-history-search",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-cache-share",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-tool-registry",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "gguf",
+    "suite": "heldout",
+    "id": "fresh-section-check",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "route",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "topics",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "blockers",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "call-key",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "polling",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "lesson-diff",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "stream",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "transcript",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "hunk",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "original",
+    "id": "citations",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-patch-verdict",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-excerpt-time",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-round-resume",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-journal-tail",
+    "passed": false,
+    "exit": 1,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-unblock-owners",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-fork-transitions",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-recheck-queue",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-lesson-score",
+    "passed": false,
+    "exit": 1,
+    "finish": "length"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-history-search",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-cache-share",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-tool-registry",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  },
+  {
+    "phase": "release",
+    "model": "pte-mlx",
+    "suite": "heldout",
+    "id": "fresh-section-check",
+    "passed": true,
+    "exit": 0,
+    "finish": "stop"
+  }
+]

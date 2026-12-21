@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "gguf",
+    "test": "media",
+    "version": "after",
+    "pass": false,
+    "ms": 13768,
+    "used": 1,
+    "note": "Disk interruption before first tool call"
+  },
+  {
+    "kind": "executorch",
+    "test": "growth",
+    "version": "after",
+    "pass": false,
+    "ms": 600035,
+    "used": 7
+  },
+  {
+    "kind": "executorch",
+    "test": "growth",
+    "version": "before",
+    "pass": false,
+    "ms": 3641,
+    "used": 1
+  }
+]
