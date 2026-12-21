@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="350" viewBox="0 0 600 350" role="img" aria-labelledby="title desc">
+<title id="title">GGUF · 12 Python tasks</title><desc id="desc">The initial GGUF adapter passed six of twelve tasks, up from three. Two answers hit the token limit, down from nine.</desc>
+<rect width="600" height="350" rx="14" fill="#f6f6f1"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#182e38">
+<text x="24" y="37" text-anchor="start" font-size="24" fill="#182e38" font-weight="700">GGUF · 12 Python tasks</text>
+<text x="576" y="36" text-anchor="end" font-size="18" fill="#445661" font-weight="400">768-token budget</text>
+<path d="M24 55H576" stroke="#c5cdcc"/>
+<text x="24" y="86" text-anchor="start" font-size="21" fill="#182e38" font-weight="700">Python tests passed</text>
+<text x="24" y="122" text-anchor="start" font-size="18" fill="#576982" font-weight="400">Base</text>
+<rect x="153" y="107" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="182" y="107" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="211" y="107" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="240" y="107" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="269" y="107" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="298" y="107" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="327" y="107" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="356" y="107" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="385" y="107" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="414" y="107" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="443" y="107" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="472" y="107" width="25" height="18" rx="3" fill="#dee4e1"/>
+<text x="575" y="123" text-anchor="end" font-size="20" fill="#576982" font-weight="700">3/12</text>
+<text x="24" y="154" text-anchor="start" font-size="18" fill="#007266" font-weight="400">Initial LoRA</text>
+<rect x="153" y="139" width="25" height="18" rx="3" fill="#007266"/>
+<rect x="182" y="139" width="25" height="18" rx="3" fill="#007266"/>
+<rect x="211" y="139" width="25" height="18" rx="3" fill="#007266"/>
+<rect x="240" y="139" width="25" height="18" rx="3" fill="#007266"/>
+<rect x="269" y="139" width="25" height="18" rx="3" fill="#007266"/>
+<rect x="298" y="139" width="25" height="18" rx="3" fill="#007266"/>
+<rect x="327" y="139" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="356" y="139" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="385" y="139" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="414" y="139" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="443" y="139" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="472" y="139" width="25" height="18" rx="3" fill="#dee4e1"/>
+<text x="575" y="155" text-anchor="end" font-size="20" fill="#007266" font-weight="700">6/12</text>
+<text x="24" y="211" text-anchor="start" font-size="21" fill="#182e38" font-weight="700">Answers cut off at the token limit</text>
+<text x="24" y="247" text-anchor="start" font-size="18" fill="#576982" font-weight="400">Base</text>
+<rect x="153" y="232" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="182" y="232" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="211" y="232" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="240" y="232" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="269" y="232" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="298" y="232" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="327" y="232" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="356" y="232" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="385" y="232" width="25" height="18" rx="3" fill="#576982"/>
+<rect x="414" y="232" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="443" y="232" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="472" y="232" width="25" height="18" rx="3" fill="#dee4e1"/>
+<text x="575" y="248" text-anchor="end" font-size="20" fill="#576982" font-weight="700">9/12</text>
+<text x="24" y="279" text-anchor="start" font-size="18" fill="#007266" font-weight="400">Initial LoRA</text>
+<rect x="153" y="264" width="25" height="18" rx="3" fill="#007266"/>
+<rect x="182" y="264" width="25" height="18" rx="3" fill="#007266"/>
+<rect x="211" y="264" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="240" y="264" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="269" y="264" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="298" y="264" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="327" y="264" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="356" y="264" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="385" y="264" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="414" y="264" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="443" y="264" width="25" height="18" rx="3" fill="#dee4e1"/>
+<rect x="472" y="264" width="25" height="18" rx="3" fill="#dee4e1"/>
+<text x="575" y="280" text-anchor="end" font-size="20" fill="#007266" font-weight="700">2/12</text>
+<path d="M24 304H576" stroke="#c5cdcc"/>
+<text x="24" y="332" text-anchor="start" font-size="18" fill="#445661" font-weight="400">Each block is one task. Fewer cutoffs are better.</text>
+</g></svg>

@@ -1,12 +1,39 @@
 # Martyn Glimmer 1.5 30B · GGUF with llama.cpp
 
-[Research paper](https://doi.org/10.5281/zenodo.25468219) · [Weights](https://huggingface.co/eldergenix/Martyn-Glimmer-30B-GGUF-LoRA/tree/main) · [Source and study](https://github.com/Eldergenix/Martyn-Glimmer-30B-GGUF-LoRA) · [Companion adapter](https://huggingface.co/eldergenix/Martyn-Glimmer-30B-PTE-MLX-LoRA) · [Tutorial](https://eldergenix.com/portfolio/index.html?view=writing&post=martyn-local-coding)
+**This GGUF release passed 20 of 28 Python checks, up from 19, with no lost passes.** It solved one additional task that asked which owners could resume work after a dependency cleared.
 
-One more function passed after a two-step update. The GGUF adapter retained all 19 prior passes and solved the newly unblocked owners task, bringing the total to **20 of 28** repeated checks.
+[Research paper](https://doi.org/10.5281/zenodo.25468219) · [Weights](https://huggingface.co/eldergenix/Martyn-Glimmer-30B-GGUF-LoRA/tree/main) · [Benchmark data](study/README.md) · [Companion adapter](https://huggingface.co/eldergenix/Martyn-Glimmer-30B-PTE-MLX-LoRA) · [Tutorial](https://eldergenix.com/portfolio/index.html?view=writing&post=martyn-local-coding)
+
+## What improved
+
+| Coding benchmark | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| Base → initial LoRA · passing solutions | 3/12 (25%) | 6/12 (50%) | **2× as many passes** |
+| Base → initial LoRA · answers cut off at 768 tokens | 9/12 | 2/12 | **78% fewer cutoffs** |
+| Initial LoRA → this release · repeated checks | 19/28 | 20/28 | **+1 pass, 0 lost** |
+
+![Base vs. initial GGUF adapter. Passes rose from 3 to 6 and cutoffs fell from 9 to 2 on 12 exercises.](study/martyn-gguf.svg)
+
+All three initial gains came from tasks where the base model ran out of tokens. Excluding three tasks with rules similar to the training examples narrowed the improvement to **3/9 → 4/9**.
+
+### Two repairs in Martyn
+
+With weights held fixed, the two verified repairs took **7.7% less time in total**. Project memory and a tool-output fix also let a new chat name the edited file after both repairs.
+
+| Application benchmark | Before | After |
+| --- | ---: | ---: |
+| Repeated media tags | 232.5 s | **108.2 s** |
+| Graph expansion | 121.7 s | 218.6 s |
+| Total time | 354.2 s | **326.8 s** |
+| Correct filename in a fresh chat | 0/2 | **2/2** |
+
+Both versions finished each repair within ten minutes. These two cases moved in opposite directions, so the total cannot predict latency for other tasks.
+
+## Model and requirements
 
 Use this file with the Q4_K_M edition from AtomicChat and llama.cpp. The adapter adds floating-point corrections to the existing quantized model at inference time.
 
-**Download scope** · The 216,319,808-byte file is a rank-8 LoRA adapter. It requires the base checkpoint below. The 30B parameter count belongs to the base. This release covers English text and Python coding experiments on a single 36 GB M3 Max.
+**Download** · This 216 MB rank-8 LoRA requires the separate 30B base checkpoint below. I evaluated English prompts and Python code on one 36 GB M3 Max.
 
 | Property | Value |
 | --- | --- |
@@ -59,11 +86,9 @@ The immediate comparison is against a shared **parent adapter**. Every case had 
 | Former holdout | 6/12 | 7/12 |
 | Additional confirmation | 6/6 | 6/6 |
 
-**Earlier training experiment.** The initial GGUF adapter went from 3/12 base passes to 6/12 after training on 40 functions. Excluding three tasks with overlapping rules gave 3/9 and 4/9. The exact two-sided paired test for the full comparison gave p = 0.25. The initial result belongs to the parent. Both released children together preserved 35 passes and added one across 50 repeated checks.
+**Initial training.** The parent learned from 40 functions. The 12-task comparison yielded an exact two-sided paired p-value of 0.25. The small sample leaves the size of the gain on new tasks uncertain.
 
-**A different experiment held weights fixed.** With project memory and a tool-output fix, fresh threads recalled changed filenames in 4/4 eligible cases versus 0/3 across both routes. Both runtimes completed 3/4 coding repairs by 600 seconds. Timing for this route changed from 354.2 s to 326.8 s for two verified repairs per arm. The media case became faster and the graph case became slower.
-
-The team baseline on this route completed 1/6 repairs. Three requests encountered HTTP 400 and two goals were blocked. [Case data](https://github.com/Eldergenix/Martyn-Glimmer-30B-GGUF-LoRA/tree/main/study) include failures. The team block is a baseline, with no claim of an optimization speedup.
+**Team baseline.** Martyn completed 1/6 multi-agent repairs on GGUF. Three requests encountered HTTP 400 and two goals were blocked. [Case data](https://github.com/Eldergenix/Martyn-Glimmer-30B-GGUF-LoRA/tree/main/study) include failures. The team block is a baseline, with no claim of an optimization speedup.
 
 ## How training worked
 
